@@ -45,8 +45,27 @@ textarea{resize:vertical}
 .btn.sm{min-height:32px;padding:5px 10px;font-size:13px}
 .btn[disabled]{opacity:.45;cursor:not-allowed}
 /* shell */
-#app{display:grid;grid-template-columns:236px minmax(0,1fr);min-height:100dvh}
-.side{background:var(--nav);color:#C8D3E6;display:flex;flex-direction:column;position:sticky;top:0;height:100dvh;overflow-y:auto}
+#app{display:grid;grid-template-columns:272px minmax(0,1fr);min-height:100dvh}
+body.navmin #app{grid-template-columns:68px minmax(0,1fr)}
+body.navmin .pnl{display:none}
+.side{background:var(--nav);color:#C8D3E6;display:grid;grid-template-columns:68px minmax(0,1fr);position:sticky;top:0;height:100dvh;overflow:hidden}
+.rail{background:#081830;display:flex;flex-direction:column;align-items:center;gap:6px;padding:12px 0;overflow-y:auto;border-right:1px solid #ffffff10}
+.rail button{position:relative;background:none;border:0;color:#9FB0CC;width:56px;min-height:54px;border-radius:10px;display:grid;place-items:center;gap:2px;padding:6px 0;font-size:10px;line-height:1.1}
+.rail button span{display:block}
+.rail button:hover{background:var(--nav2);color:#fff}
+.rail button.on{background:var(--nav2);color:#fff;box-shadow:inset 3px 0 0 var(--gold)}
+.rail svg{width:22px;height:22px;stroke:currentColor;fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.rail .rlogo{background:#fff;width:48px;height:48px;min-height:48px;margin-bottom:8px;padding:4px;border-radius:10px}
+.rail .rlogo:hover{background:#fff}
+.rail .rlogo img{width:100%;height:100%;object-fit:contain}
+.rail .dot{position:absolute;top:4px;right:6px;background:var(--pend);color:#fff;border-radius:20px;font-size:10px;font-style:normal;font-weight:700;padding:0 5px;line-height:16px}
+.pnl{display:flex;flex-direction:column;min-width:0;overflow-y:auto}
+.pnl .grpT{color:#fff;font-weight:700;font-size:13px;letter-spacing:.2px;padding:14px 10px 8px}
+.side,.side *{scrollbar-width:thin;scrollbar-color:#2A4470 transparent}
+.side ::-webkit-scrollbar,.side::-webkit-scrollbar{width:8px}
+.side ::-webkit-scrollbar-track{background:transparent}
+.side ::-webkit-scrollbar-thumb{background:#2A4470;border-radius:8px}
+.side ::-webkit-scrollbar-thumb:hover{background:#3A5A8F}
 .side .logo{color:#fff;padding:18px 18px 14px}
 .side nav{display:grid;gap:2px;padding:6px 10px}
 .side nav button{background:none;border:0;color:inherit;text-align:left;padding:9px 10px;border-radius:8px;display:flex;align-items:center;gap:10px;font-size:14px;min-height:40px}
@@ -59,7 +78,7 @@ textarea{resize:vertical}
 .top{display:flex;align-items:center;gap:10px;padding:10px clamp(12px,2vw,24px);background:var(--panel);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20;flex-wrap:wrap}
 .top .sp{flex:1}
 .top select{width:auto;min-height:36px;padding:6px 10px;font-size:14px}
-.ham{display:none}
+.ham{display:inline-flex}
 .who{display:flex;align-items:center;gap:8px;font-size:13px}
 .av{width:32px;height:32px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:12px;color:#fff;flex:none;background:var(--nav2)}
 .live{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--cerr);font-weight:600}
@@ -204,7 +223,7 @@ ul.cl{margin:6px 0 0;padding-left:18px}ul.cl li{margin:4px 0}
 #toast.on{opacity:1}
 .ovl{display:none}
 @media(max-width:1180px){.inbox{grid-template-columns:290px minmax(0,1fr)}.iinfo{display:none;position:absolute;right:0;top:0;bottom:0;width:min(320px,100%);box-shadow:-10px 0 30px #0003;z-index:5}.inbox.info .iinfo{display:grid}.bwrap,.mwrap{grid-template-columns:minmax(0,1fr)}.phone{height:520px}.flow{grid-template-columns:repeat(3,minmax(0,1fr))}.fb:nth-child(3)::after{content:none}}
-@media(max-width:960px){#app{grid-template-columns:minmax(0,1fr)}.side{position:fixed;left:0;top:0;bottom:0;width:260px;z-index:60;transform:translateX(-100%);transition:transform .2s}.side.open{transform:none}.ovl.on{display:block;position:fixed;inset:0;background:#0007;z-index:55}.ham{display:inline-flex}.g2,.g3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:960px){#app{grid-template-columns:minmax(0,1fr)}.side{position:fixed;left:0;top:0;bottom:0;width:272px;z-index:60;transform:translateX(-100%);transition:transform .2s}body.navmin .pnl{display:flex}body.navmin #app{grid-template-columns:minmax(0,1fr)}.side.open{transform:none}.ovl.on{display:block;position:fixed;inset:0;background:#0007;z-index:55}.ham{display:inline-flex}.g2,.g3{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:760px){.inbox{grid-template-columns:minmax(0,1fr);height:calc(100dvh - 120px)}.pane-list .ichat{display:none}.pane-chat .ilist{display:none}.pane-chat.info .iinfo{width:100%}.urow{grid-template-columns:70px minmax(0,1fr) 80px}.frm{grid-template-columns:minmax(0,1fr)}.opt{grid-template-columns:38px minmax(0,1fr)}.opt select{grid-column:2}.opt textarea{grid-column:1/-1}.flow{grid-template-columns:minmax(0,1fr);gap:24px}.fb::after{content:"↓"!important;right:auto!important;left:50%;top:auto!important;bottom:-22px;transform:translateX(-50%)!important}.fb:last-child::after{content:none!important}.who,.top label{display:none}.top select{max-width:44vw}.top .lv{display:none}}
 @media(min-width:761px){.bk{display:none}}
 @media(max-width:600px){table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--mut);font-size:12px}.stack td:empty{display:none}}
@@ -279,10 +298,13 @@ ul.cl{margin:6px 0 0;padding-left:18px}ul.cl li{margin:4px 0}
 </div>
 <div id="app" hidden>
   <aside class="side" id="side">
-    <div class="brand"><img src="logos/GN.png" alt="Grupo Norte"></div>
-    <div class="bsub">Conecta <i>WhatsApp</i></div>
-    <nav id="nav"></nav>
-    <div class="foot">Versión 1.4 · dic. 2026<br><span id="modeTag"></span></div>
+    <div class="rail" id="rail" aria-label="Módulos"></div>
+    <div class="pnl">
+      <div class="brand"><img src="logos/GN.png" alt="Grupo Norte"></div>
+      <div class="bsub">Conecta <i>WhatsApp</i></div>
+      <nav id="nav"></nav>
+      <div class="foot">Versión 1.5 · dic. 2026<br><span id="modeTag"></span></div>
+    </div>
   </aside>
   <div class="ovl" id="ovl" data-act="menu"></div>
   <main>
@@ -303,5 +325,6 @@ ul.cl{margin:6px 0 0;padding-left:18px}ul.cl li{margin:4px 0}
 <script src="config.js"></script>
 <script>if(window.GNC_CONFIG&&GNC_CONFIG.SUPABASE_URL)document.write('<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"><\/script>')</script>
 <script src="app.js"></script>
+<script>try{if(localStorage.getItem("gnc_navmin")==="1")document.body.classList.add("navmin")}catch(e){}</script>
 </body>
 </html>
